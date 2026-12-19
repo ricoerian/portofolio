@@ -107,7 +107,7 @@ function Carousel({
       return
     }
 
-    onSelect(api)
+    queueMicrotask(() => onSelect(api))
     api.on("reInit", onSelect)
     api.on("select", onSelect)
 

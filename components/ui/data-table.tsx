@@ -1,17 +1,19 @@
 "use client"
 
 import {
-  ColumnDef,
   ColumnFiltersState,
+  ColumnVisibilityState,
   flexRender,
+  SortingState,
+} from "@tanstack/react-table"
+import {
   getCoreRowModel,
   getFilteredRowModel,
   getPaginationRowModel,
   getSortedRowModel,
-  SortingState,
-  useReactTable,
-  VisibilityState,
-} from "@tanstack/react-table"
+  LegacyColumnDef,
+  useLegacyTable,
+} from "@tanstack/react-table/legacy"
 import { ArrowUpDown, ChevronDown, MoreHorizontal } from "lucide-react"
 
 import * as React from "react"
@@ -77,7 +79,7 @@ export type Payment = {
   email: string
 }
 
-export const columns: ColumnDef<Payment>[] = [
+export const columns: LegacyColumnDef<Payment>[] = [
   {
     id: "select",
     header: ({ table }) => (
@@ -175,10 +177,10 @@ export default function DataTableDemo() {
     [],
   )
   const [columnVisibility, setColumnVisibility] =
-    React.useState<VisibilityState>({})
+    React.useState<ColumnVisibilityState>({})
   const [rowSelection, setRowSelection] = React.useState({})
 
-  const table = useReactTable({
+  const table = useLegacyTable({
     data,
     columns,
     onSortingChange: setSorting,

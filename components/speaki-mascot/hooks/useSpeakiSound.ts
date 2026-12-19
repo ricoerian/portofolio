@@ -5,7 +5,7 @@ import { useRef, useCallback } from "react";
 export function useSpeakiSound() {
     const audioRef = useRef<HTMLAudioElement | null>(null);
     const hasInteractedRef = useRef(false);
-    const lastInteractionTime = useRef<number>(Date.now());
+    const lastInteractionTime = useRef<number>(0);
 
     const playSound = useCallback((source: string[] | string, force = false) => {
         if (!force && !hasInteractedRef.current) return;
