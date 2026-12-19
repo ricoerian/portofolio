@@ -1,10 +1,9 @@
 import type { Metadata, Viewport } from "next";
-import { Darker_Grotesque, Sora } from "next/font/google";
+import { Darker_Grotesque, Sora, Cormorant_Garamond, Plus_Jakarta_Sans } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { ThemeProvider } from "@/components/theme-provider";
 import "./globals.css"
-import SpeakiMascot from "@/components/speaki-mascot";
 
 const darkerGrotesque = Darker_Grotesque({
   variable: "--font-darker-grotesque",
@@ -18,6 +17,21 @@ const sora = Sora({
   subsets: ["latin"],
   display: "swap",
   adjustFontFallback: false,
+});
+
+const cormorantGaramond = Cormorant_Garamond({
+  variable: "--font-editorial-serif",
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600", "700"],
+  style: ["normal", "italic"],
+  display: "swap",
+});
+
+const plusJakartaSans = Plus_Jakarta_Sans({
+  variable: "--font-editorial-sans",
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600", "700"],
+  display: "swap",
 });
 
 export const viewport: Viewport = {
@@ -119,7 +133,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body
-        className={`${darkerGrotesque.variable} ${sora.variable} antialiased`}
+        className={`${darkerGrotesque.variable} ${sora.variable} ${cormorantGaramond.variable} ${plusJakartaSans.variable} antialiased`}
       >
         <script
           type="application/ld+json"
@@ -133,8 +147,6 @@ export default function RootLayout({
           disableTransitionOnChange
         >
           {children}
-
-          <SpeakiMascot />
         </ThemeProvider>
         <Analytics />
         <SpeedInsights />
